@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来和颜兮打游戏</title>
+<style>
+    :root {
+        --pink: #ffb6c1;
+        --pink-light: #ffe4ec;
+        --pink-deep: #ff8fab;
+        --cream: #fff8f0;
+        --purple: #cdb4db;
+        --blue: #a2d2ff;
+        --brown: #8d6e63;
+        --text: #6d4c5a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        min-height: 100vh;
+        background: linear-gradient(160deg, #ffe4ec 0%, #fff0f5 30%, #fde2ff 60%, #e0f7ff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'ZCOOL KuaiLe', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+    }
+
+    /* ===== 飘落的爱心和花瓣 ===== */
+    .floating { position: fixed; top: -10%; font-size: 24px; pointer-events: none; animation: fall linear infinite; z-index: 1; }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+
+    /* ===== 主容器 ===== */
+    .container {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 40px;
+    }
+
+    /* ===== 角色形象 ===== */
+    .character {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        animation: bob 3s ease-in-out infinite;
+    }
+    @keyframes bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-14px); }
+    }
+
+    .girl { position: relative; }
+    .girl svg { display: block; filter: drop-shadow(0 8px 16px rgba(255,143,171,0.35)); }
+    .panda { animation: wiggle 2.5s ease-in-out infinite; }
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-4deg); }
+        50% { transform: rotate(4deg); }
+    }
+    .panda svg { display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18)); }
+
+    /* ===== 标题文字 ===== */
+    .title {
+        font-size: clamp(40px, 8vw, 76px);
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: linear-gradient(90deg, #ff6f91, #ff9671, #ffc75f, #ff6f91);
+        background-size: 300% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 4s linear infinite;
+        text-shadow: none;
+        filter: drop-shadow(0 4px 8px rgba(255,111,145,0.25));
+    }
+    @keyframes shine {
+        0% { background-position: 0% center; }
+        100% { background-position: 300% center; }
+    }
+
+    .subtitle {
+        margin-top: 16px;
+        font-size: 20px;
+        color: var(--text);
+        letter-spacing: 3px;
+        opacity: 0.85;
+    }
+
+    /* ===== 闪烁的小装饰 ===== */
+    .sparkle {
+        position: absolute;
+        font-size: 22px;
+        animation: twinkle 1.8s ease-in-out infinite;
+        pointer-events: none;
+    }
+    @keyframes twinkle {
+        0%, 100% { transform: scale(1) rotate(0); opacity: 0.6; }
+        50% { transform: scale(1.5) rotate(20deg); opacity: 1; }
+    }
+
+    /* ===== 心跳按钮 ===== */
+    .hint {
+        margin-top: 36px;
+        display: inline-block;
+        padding: 14px 34px;
+        border-radius: 50px;
+        background: #fff;
+        color: var(--pink-deep);
+        font-size: 18px;
+        letter-spacing: 2px;
+        box-shadow: 0 6px 20px rgba(255,143,171,0.3);
+        animation: heartbeat 1.6s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        14% { transform: scale(1.08); }
+        28% { transform: scale(1); }
+        42% { transform: scale(1.08); }
+        70% { transform: scale(1); }
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 主内容 -->
+    <div class="container" id="container">
+        <!-- 角色形象：可爱少女 + 熊猫球球 -->
+        <div class="character">
+            <!-- 少女（原创卡通，阿古朵风格灵感） -->
+            <div class="girl">
+                <svg width="150" height="170" viewBox="0 0 150 170">
+                    <!-- 身体 -->
+                    <path d="M75 120 Q50 120 45 150 Q45 168 75 168 Q105 168 105 150 Q100 120 75 120Z" fill="#ff8fab"/>
+                    <!-- 领口 -->
+                    <path d="M65 122 L75 132 L85 122Z" fill="#fff"/>
+                    <!-- 头 -->
+                    <circle cx="75" cy="65" r="42" fill="#ffe0c2"/>
+                    <!-- 刘海 -->
+                    <path d="M75 20 Q95 22 100 48 Q102 60 100 70 Q85 58 75 58 Q65 58 50 70 Q48 60 50 48 Q55 22 75 20Z" fill="#7a4a3a"/>
+                    <!-- 双丸子头 -->
+                    <circle cx="42" cy="45" r="15" fill="#7a4a3a"/>
+                    <circle cx="108" cy="45" r="15" fill="#7a4a3a"/>
+                    <!-- 蝴蝶结 -->
+                    <path d="M70 26 Q58 16 52 26 Q58 34 70 26Z" fill="#ff6f91"/>
+                    <path d="M80 26 Q92 16 98 26 Q92 34 80 26Z" fill="#ff6f91"/>
+                    <circle cx="75" cy="26" r="4" fill="#ffc75f"/>
+                    <!-- 眼睛 -->
+                    <ellipse cx="62" cy="68" rx="6" ry="7" fill="#3d2b1f"/>
+                    <ellipse cx="88" cy="68" rx="6" ry="7" fill="#3d2b1f"/>
+                    <circle cx="64" cy="65" r="2.2" fill="#fff"/>
+                    <circle cx="90" cy="65" r="2.2" fill="#fff"/>
+                    <!-- 腮红 -->
+                    <ellipse cx="52" cy="80" rx="7" ry="4" fill="#ffb6c1" opacity="0.7"/>
+                    <ellipse cx="98" cy="80" rx="7" ry="4" fill="#ffb6c1" opacity="0.7"/>
+                    <!-- 嘴 -->
+                    <path d="M70 82 Q75 87 80 82" stroke="#e8809b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <!-- 熊猫球球 -->
+            <div class="panda">
+                <svg width="90" height="100" viewBox="0 0 90 100">
+                    <ellipse cx="45" cy="75" rx="32" ry="22" fill="#f5f5f5"/>
+                    <circle cx="45" cy="48" r="30" fill="#f5f5f5"/>
+                    <ellipse cx="30" cy="40" rx="9" ry="11" fill="#333"/>
+                    <ellipse cx="60" cy="40" rx="9" ry="11" fill="#333"/>
+                    <circle cx="30" cy="41" r="2.5" fill="#fff"/>
+                    <circle cx="60" cy="41" r="2.5" fill="#fff"/>
+                    <ellipse cx="45" cy="54" rx="7" ry="5" fill="#333"/>
+                    <path d="M42 60 Q45 64 48 60" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="45" cy="62" rx="4" ry="3" fill="#ffb6c1" opacity="0.6"/>
+                    <circle cx="16" cy="68" r="11" fill="#333"/>
+                    <circle cx="74" cy="68" r="11" fill="#333"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 标题 -->
+        <div class="title">来和颜兮打游戏</div>
+        <div class="subtitle">✧ 一起玩耍吧 · 球球也很开心 ✧</div>
+
+        <!-- 提示 -->
+        <div class="hint">💗 点我一下有惊喜 💗</div>
+    </div>
+
+    <script>
+        // 飘落爱心/花瓣/星星
+        const emojis = ['💗','🌸','✨','💕','⭐','🍡','🐼','🌷','💖','🎀','🫧','🍓'];
+        function createFloating() {
+            const el = document.createElement('div');
+            el.className = 'floating';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (16 + Math.random() * 22) + 'px';
+            el.style.animationDuration = (6 + Math.random() * 8) + 's';
+            el.style.animationDelay = (Math.random() * 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 14000);
+        }
+        for (let i = 0; i < 18; i++) {
+            setTimeout(createFloating, Math.random() * 4000);
+        }
+        setInterval(createFloating, 900);
+
+        // 点击惊喜：爱心爆发
+        document.getElementById('container').addEventListener('click', (e) => {
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating';
+                el.textContent = ['💗','💖','💕','✨','🌸'][Math.floor(Math.random()*5)];
+                el.style.left = (e.clientX / window.innerWidth * 100) + 'vw';
+                el.style.top = (e.clientY / window.innerHeight * 100) + 'vh';
+                el.style.fontSize = (20 + Math.random() * 30) + 'px';
+                el.style.animationDuration = (2 + Math.random() * 3) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }
+        });
+    </script>
+</body>
+</html>
